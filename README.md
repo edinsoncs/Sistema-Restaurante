@@ -24,8 +24,54 @@
 
 ---
 
+## 🧩 Funcionalidades del panel
+
+- **Panel adaptable por tipo de negocio**: restaurante, bar, cafetería, pizzería, comida rápida, panadería, food truck y cocina oculta. Cada uno trae su menú inicial, flujo de cocina, roles y módulos priorizados.
+- **Plano de mesas drag & drop**: áreas (Salón, Terraza, Barra…), mesas cuadradas, rectangulares y redondas con sillas automáticas, taburetes y ambientación (barra, paredes, puertas, ventanas, plantas, pase de cocina, horno). Mover con arrastre o flechas, redimensionar, rotar, duplicar, selección múltiple con recuadro, guías de alineación, imán a la grilla y deshacer/rehacer.
+- **Servicio en mesa**: estados en tiempo real (libre, sentados, pidió, listo para servir, precuenta, mucho tiempo), sentar clientes, cuenta por asiento y por tiempo (bebidas, entradas, fondos, postres), modificadores y notas, **marchar** por tiempo, trasladar y unir mesas (también arrastrando una mesa sobre otra), precuenta dividida por asiento o en partes iguales y **cobrar y cerrar** con propina.
+- **Comandas por estación 80/58 mm**: cada producto va a su estación (cocina caliente, fría, horno, barra…) y cada estación recibe su comanda; ticket expo opcional, marca de reimpresión, vista previa a tamaño real e impresión automática al marchar.
+- **KDS (pantalla de cocina)**: filtro por estación, productos agrupados por tiempo y asiento, marcar producto por producto, recuperar el último marcado y semáforo de tiempos.
+- **Delivery**: despacho, repartidores y ticket de bolsa con dirección, teléfono y monto a cobrar.
+- **Tienda online `/pedir`**: pedidos directos sin comisión que llegan al tablero y a las comandas.
+- **Ventas**: KPIs, ventas por hora/día, canal, tipo de entrega, más vendidos y exportación CSV.
+- **Equipo y permisos**: personas, roles y permisos por módulo, con el selector «Ver como».
+
+### Impresión
+
+El panel imprime desde el navegador con hojas de estilo propias (`@page { size: 80mm auto; margin: 0 }`) en un iframe oculto, así nunca se imprime la aplicación completa. Para impresoras térmicas instaladas como impresora del sistema:
+
+- En el diálogo de impresión elige la impresora térmica, **márgenes: Ninguno**, **escala: 100 %** y desactiva **encabezados y pies de página**.
+- Configura el ancho por estación (80 mm, 58 mm o sin impresora) en **Configuración → Impresión y estaciones**.
+- Futuro: impresión directa ESC/POS sin diálogo mediante Star WebPRNT, Epson ePOS SDK o QZ Tray.
+
+### Arquitectura de datos
+
+- Hoy los datos del panel viven en `localStorage` (clave `sistema-restaurante-panel`) con versión de esquema y migraciones automáticas (`migrate()` en `lib/panel/store.ts`). La tienda `/pedir` y el panel se sincronizan entre pestañas con el evento `storage`.
+- Próximo paso: persistencia y tiempo real con el proveedor elegido en el instalador (**Supabase** o **Firebase**), manteniendo los mismos tipos de `lib/panel/types.ts`.
+
+---
+
+## 📸 Capturas
+
+<table>
+<tr><td align="center"><img src="docs/screenshots/01-instalador-idioma.png" width="420" alt="Instalador · idioma" /><br /><sub>Instalador · idioma</sub></td><td align="center"><img src="docs/screenshots/02-instalador-tipo-negocio.png" width="420" alt="Instalador · tipo de negocio" /><br /><sub>Instalador · tipo de negocio</sub></td></tr>
+<tr><td align="center"><img src="docs/screenshots/03-instalacion-completa.png" width="420" alt="Instalación completa y descarga de accesos" /><br /><sub>Instalación completa y descarga de accesos</sub></td><td align="center"><img src="docs/screenshots/04-panel-inicio.png" width="420" alt="Panel · inicio" /><br /><sub>Panel · inicio</sub></td></tr>
+<tr><td align="center"><img src="docs/screenshots/05-pedidos-tablero.png" width="420" alt="Pedidos · tablero por estados" /><br /><sub>Pedidos · tablero por estados</sub></td><td align="center"><img src="docs/screenshots/06-cocina-kds-estaciones.png" width="420" alt="Cocina (KDS) por estación" /><br /><sub>Cocina (KDS) por estación</sub></td></tr>
+<tr><td align="center"><img src="docs/screenshots/07-delivery.png" width="420" alt="Delivery y repartidores" /><br /><sub>Delivery y repartidores</sub></td><td align="center"><img src="docs/screenshots/08-ventas.png" width="420" alt="Ventas y reportes" /><br /><sub>Ventas y reportes</sub></td></tr>
+<tr><td align="center"><img src="docs/screenshots/09-tienda-online.png" width="420" alt="Tienda online" /><br /><sub>Tienda online</sub></td><td align="center"><img src="docs/screenshots/10-menu-estaciones.png" width="420" alt="Menú con estaciones" /><br /><sub>Menú con estaciones</sub></td></tr>
+<tr><td align="center"><img src="docs/screenshots/11-equipo-permisos.png" width="420" alt="Equipo y permisos por rol" /><br /><sub>Equipo y permisos por rol</sub></td><td align="center"><img src="docs/screenshots/12-tienda-publica-pedir.png" width="420" alt="Tienda pública /pedir" /><br /><sub>Tienda pública /pedir</sub></td></tr>
+<tr><td align="center"><img src="docs/screenshots/13-mesas-editar-plano.png" width="420" alt="Plano de mesas · editor drag & drop" /><br /><sub>Plano de mesas · editor drag & drop</sub></td><td align="center"><img src="docs/screenshots/14-mesas-servicio.png" width="420" alt="Plano de mesas · servicio" /><br /><sub>Plano de mesas · servicio</sub></td></tr>
+<tr><td align="center"><img src="docs/screenshots/15-cuenta-de-mesa.png" width="420" alt="Cuenta de mesa por asiento y tiempo" /><br /><sub>Cuenta de mesa por asiento y tiempo</sub></td><td align="center"><img src="docs/screenshots/16-comanda-por-estacion.png" width="420" alt="Comanda por estación (80 mm)" /><br /><sub>Comanda por estación (80 mm)</sub></td></tr>
+<tr><td align="center"><img src="docs/screenshots/17-precuenta.png" width="420" alt="Precuenta" /><br /><sub>Precuenta</sub></td><td align="center"><img src="docs/screenshots/18-configuracion-impresion.png" width="420" alt="Configuración de impresión" /><br /><sub>Configuración de impresión</sub></td></tr>
+<tr><td align="center"><img src="docs/screenshots/19-movil-mesas.png" width="420" alt="Vista móvil" /><br /><sub>Vista móvil</sub></td><td align="center"><img src="docs/screenshots/20-pizzeria-plano-en.png" width="420" alt="Pizzería · inglés" /><br /><sub>Pizzería · inglés</sub></td></tr>
+</table>
+
+---
+
 ## 📋 Tabla de Contenidos
 
+- [Funcionalidades del panel](#-funcionalidades-del-panel)
+- [Capturas](#-capturas)
 - [Visión del Proyecto](#visión-del-proyecto)
 - [Características Principales](#características-principales)
 - [Stack Tecnológico](#stack-tecnológico)
